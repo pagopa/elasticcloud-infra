@@ -1,0 +1,24 @@
+name: lifecycle-contract-deactivation-deadletter-write-rate
+schedule: 1d
+window:
+  size: 1
+  unit: d
+custom_threshold:
+  data_view: apm
+  query: "span.name: \"payWalletLifeCycleDeadLetterWrite\""
+  aggregations:
+    - name: A
+      aggregation: count
+  equation: "A"
+  label: "Number of wallets added to the contract deactivation deadletter"
+  threshold:
+    values:
+      - 0
+    comparator: ">"
+  alert_on_no_data: false
+trigger_after_consecutive_runs: 1
+enabled: true
+notification_channels:
+  jsm:
+    connector_name: team-touchpoint-jsm
+    priority: P3
