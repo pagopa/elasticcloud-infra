@@ -43,6 +43,6 @@ provider "elasticstack" {
 
 
 module "__v4__" {
-  # 10.45.0
-  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=485e70fae3c0df30f8c771b1717ac4de9fe55584"
+  # 10.56.0
+  source = "git::https://github.com/pagopa/terraform-azurerm-v4?ref=c02df05aa4275ac02403705cd0a068a2cc9154d2"
 }
