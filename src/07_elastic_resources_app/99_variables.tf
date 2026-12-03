@@ -205,8 +205,8 @@ variable "log_filtering_defaults" {
       })
     })
     field_filtering = object({
-      enabled         = bool
-      filters        = optional(list(object({
+      enabled = bool
+      filters = optional(list(object({
         field           = string
         field_structure = string
         values          = list(string)
@@ -225,7 +225,7 @@ variable "log_filtering_defaults" {
       }
     }
     field_filtering = {
-      enabled         = true
+      enabled = true
       filters = [
         {
           field           = "log.level"
