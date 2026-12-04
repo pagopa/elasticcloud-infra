@@ -14,12 +14,12 @@ custom_threshold:
   label: "Latency"
   threshold:
     values:
-      - 10000
+      - 100000
     comparator: ">"
   alert_on_no_data: false
 trigger_after_consecutive_runs: 2
 enabled: true
-notification_channels:
-  jsm:
-    connector_name: team-touchpoint-jsm
-    priority: P3
+#notification_channels:
+#  jsm:
+#    connector_name: team-touchpoint-jsm
+#    priority: P3
