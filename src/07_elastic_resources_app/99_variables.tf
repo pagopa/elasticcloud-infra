@@ -205,10 +205,12 @@ variable "log_filtering_defaults" {
       })
     })
     field_filtering = object({
-      enabled         = bool
-      field           = string
-      field_structure = string
-      values          = list(string)
+      enabled = bool
+      filters = optional(list(object({
+        field           = string
+        field_structure = string
+        values          = list(string)
+      })), [])
     })
   })
   description = "(Optional) Default log filtering configuration to be used for all applications. If not provided, the default will be used"
@@ -223,10 +225,14 @@ variable "log_filtering_defaults" {
       }
     }
     field_filtering = {
-      enabled         = true
-      field           = "log.level"
-      field_structure = "flat"
-      values          = ["DEBUG", "TRACE"]
+      enabled = true
+      filters = [
+        {
+          field           = "log.level"
+          field_structure = "flat"
+          values          = ["DEBUG", "TRACE"]
+        }
+      ]
     }
   }
 }
