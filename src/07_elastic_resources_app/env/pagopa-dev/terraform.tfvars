@@ -35,7 +35,7 @@ ilm = {
   payopt               = "w5-d5-lowsize"
   ebollo               = "w5-d5-lowsize"
   posgw                = "w5-d5-lowsize"
-  test                 = "w5-d5-lowsize"
+  stats                = "f30-minsize"
 }
 
 apm_logs_metrics_ilm = {

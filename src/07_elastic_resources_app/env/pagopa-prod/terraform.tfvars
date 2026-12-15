@@ -35,6 +35,7 @@ ilm = {
   payopt               = "w1-d7-shrink"
   ebollo               = "w1-d7-shrink"
   posgw                = "w1-d7-shrink"
+  stats                = "f30-minsize"
 }
 
 apm_logs_metrics_ilm = {

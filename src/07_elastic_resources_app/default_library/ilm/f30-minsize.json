@@ -1,0 +1,13 @@
+{
+  "hot": {
+    "minAge": "0ms",
+    "rollover": {
+      "maxPrimarySize": "20gb",
+      "maxAge": "30d",
+      "minPrimarySize": "10gb"
+    }
+  },
+  "frozen": {
+    "minAge": "0ms"
+  }
+}
