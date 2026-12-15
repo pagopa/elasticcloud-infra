@@ -1,0 +1,15 @@
+{
+  "template": {
+    "settings": {
+      "index": {
+        "refresh_interval": "${refresh_interval}",
+        "lifecycle": {
+          "name": "${lifecycle}"
+        }
+      }
+    }
+  },
+  "_meta": {
+    "description": "Settings for ${name}"
+  }
+}

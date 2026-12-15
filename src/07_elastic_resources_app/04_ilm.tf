@@ -90,18 +90,20 @@ resource "elasticstack_elasticsearch_index_lifecycle" "index_lifecycle" {
       }
     }
   }
-
-  delete {
-    min_age = each.value.delete.minAge
-    dynamic "wait_for_snapshot" {
-      for_each = var.ilm_delete_wait_for_snapshot && lookup(each.value.delete, "waitForSnapshot", null) != null ? [1] : []
-      content {
-        policy = each.value.delete.waitForSnapshot
+  dynamic "delete" {
+    for_each = lookup(each.value, "delete", null) != null ? [1] : []
+    content {
+      min_age = each.value.delete.minAge
+      dynamic "wait_for_snapshot" {
+        for_each = var.ilm_delete_wait_for_snapshot && lookup(each.value.delete, "waitForSnapshot", null) != null ? [1] : []
+        content {
+          policy = each.value.delete.waitForSnapshot
+        }
       }
-    }
 
-    delete {
-      delete_searchable_snapshot = each.value.delete.deleteSearchableSnapshot
+      delete {
+        delete_searchable_snapshot = each.value.delete.deleteSearchableSnapshot
+      }
     }
   }
 
