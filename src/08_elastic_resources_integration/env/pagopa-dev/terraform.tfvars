@@ -92,7 +92,9 @@ k8s_application_log_instance_names = {
     "gpd-upload-microservice-chart",
     "gpd-upload-function-microservice-chart",
     "pagopa-gpd-ingestion-manager",
-    "pagopa-gpd-rtp"
+    "pagopa-gpd-rtp",
+    "pagopa-gpd-technical-support-microservice-chart",
+    "pagopa-gpd-technical-support-range-worker"
   ]
   nodo    = ["nodopagamenti"]
   ndpcron = ["nodocron"]
