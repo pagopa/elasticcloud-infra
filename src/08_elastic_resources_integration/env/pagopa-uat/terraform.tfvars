@@ -86,6 +86,7 @@ k8s_application_log_instance_names = {
   gps = [
     "gpd-core-microservice-chart",
     "pagopagpdpayments-microservice-chart",
+    "pagopagpdpayments-receipts-backfill-cron",
     "pagopareportingorgsenrollment-microservice-chart",
     "pagopaspontaneouspayments-microservice-chart",
     "gpd-payments-pull",
