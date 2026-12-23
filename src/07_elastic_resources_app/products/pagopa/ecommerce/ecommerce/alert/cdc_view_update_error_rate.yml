@@ -12,7 +12,8 @@ custom_threshold:
     - name: B
       aggregation: count
       filter: labels.ecommerce_cdc_processedEvent_outcome:ERROR
-  equation: "(B/A)*100"
+  # +400 smoothing reduces low-traffic nighttime noise without affecting daytime sensitivity
+  equation: "(B/(A+400))*100"
   label: "Error Rate"
   threshold:
     values:
